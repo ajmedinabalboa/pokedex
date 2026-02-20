@@ -1,6 +1,9 @@
 import { Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function FavoritesScreen() {
+  const insets = useSafeAreaInsets();
+
   return (
     <View
       style={{
@@ -8,6 +11,8 @@ export default function FavoritesScreen() {
         justifyContent: "center",
         alignItems: "center",
         backgroundColor: "#f8fafc",
+        paddingBottom: insets.bottom + 90, // Espacio para el tab bar flotante
+        paddingTop: insets.top + 20,
       }}
     >
       <Text style={{ fontSize: 24, fontWeight: "bold", color: "#334155" }}>
